@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="co.aospa.settings.device"
+    android:versionCode="2"
+    android:versionName="2.0"
     android:sharedUserId="android.uid.system"
     >
 
@@ -17,7 +19,8 @@
     <application
         android:allowBackup="true"
         android:label="@string/device_settings_app_name"
-        android:persistent="true">
+        android:persistent="true"
+        android:theme="@style/Theme.SubSettingsBase.Expressive">
 
         <receiver
             android:name="co.aospa.settings.device.BootCompletedReceiver"
@@ -36,8 +39,7 @@
         <activity
             android:name=".DozePreferenceActivity"
             android:exported="false"
-            android:label="@string/ambient_display_gestures_title"
-            android:theme="@style/Theme.SubSettingsBase">
+            android:label="@string/ambient_display_gestures_title">
             <intent-filter>
                 <action android:name="co.aospa.settings.device.DOZE_SETTINGS" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -46,9 +48,8 @@
 
         <activity
             android:name=".ActionsPreferenceActivity"
-            android:exported="false"
-            android:label="@string/moto_gestures_panel_title"
-            android:theme="@style/Theme.SubSettingsBase">
+            android:exported="true"
+            android:label="@string/moto_gestures_panel_title">
             <intent-filter>
                 <action android:name="com.android.settings.action.IA_SETTINGS" />
             </intent-filter>

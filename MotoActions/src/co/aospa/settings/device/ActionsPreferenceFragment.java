@@ -18,26 +18,13 @@
 package co.aospa.settings.device;
 
 import android.os.Bundle;
-import android.view.MenuItem;
 
-import androidx.preference.PreferenceCategory;
-import androidx.preference.PreferenceFragment;
+import com.android.settingslib.widget.SettingsBasePreferenceFragment;
 
-public class ActionsPreferenceFragment extends PreferenceFragment {
-
-    private static final String KEY_ACTIONS_CATEGORY = "actions_key";
+public class ActionsPreferenceFragment extends SettingsBasePreferenceFragment {
 
     @Override
     public void onCreatePreferences(Bundle savedInstanceState, String rootKey) {
-        addPreferencesFromResource(R.xml.actions_panel);
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home) {
-            getActivity().onBackPressed();
-            return true;
-        }
-        return false;
+        setPreferencesFromResource(R.xml.actions_panel, rootKey);
     }
 }
