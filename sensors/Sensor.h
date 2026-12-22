@@ -120,8 +120,9 @@ class SysfsPollingOneShotSensor : public OneShotSensor {
     int mPollFd;
 };
 
-const std::string kTsPath =
-    "/sys/devices/platform/soc/a94000.spi/spi_master/spi0/spi0.0/touchscreen/primary/";
+// The touchscreen class link resolves on every SoC/bus layout (e.g. lahaina on 6.6:
+// soc/9c0000.qcom,qupv3_0_geni_se/998000.spi/...), unlike a hardcoded device path.
+const std::string kTsPath = "/sys/class/touchscreen/primary/";
 
 const std::string kTsDoubleTapPressedPath = kTsPath + "double_tap_pressed";
 const std::string kTsDoubleTapEnabledPath = kTsPath + "double_tap_enabled";

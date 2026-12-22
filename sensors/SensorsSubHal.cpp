@@ -33,8 +33,9 @@ using ::android::hardware::Void;
 using ::android::hardware::sensors::V2_0::implementation::ScopedWakelock;
 
 SensorsSubHal::SensorsSubHal() : mCallback(nullptr), mNextHandle(1) {
-    AddSensor<DoubleTapSensor>();
-    AddSensor<UdfpsSensor>();
+    // Only advertise gestures the touch driver exposes (no UDFPS on side-fingerprint devices).
+    if (access(kTsDoubleTapPressedPath.c_str(), F_OK) == 0) AddSensor<DoubleTapSensor>();
+    if (access(kTsUdfpsPressedPath.c_str(), F_OK) == 0) AddSensor<UdfpsSensor>();
 }
 
 Return<void> SensorsSubHal::getSensorsList_2_1(ISensors::getSensorsList_2_1_cb _hidl_cb) {
