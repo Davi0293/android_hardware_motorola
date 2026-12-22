@@ -36,3 +36,9 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     MotoSensorsOverlay
 endif
+
+ifeq ($(TARGET_USES_MOTO_DOLBY),true)
+# Dolby Atmos
+PRODUCT_PACKAGES += \
+    MotoDolby
+endif
