@@ -13,6 +13,7 @@ import android.media.AudioManager
 import android.media.AudioManager.AudioPlaybackCallback
 import android.media.AudioPlaybackConfiguration
 import android.os.Handler
+import android.os.UserManager
 import android.util.Log
 import androidx.preference.PreferenceManager
 import co.aospa.dolby.motorola.DolbyConstants.Companion.dlog
@@ -218,17 +219,26 @@ internal class DolbyController private constructor(
         if (prefs.getBoolean(PREF_KEY_PRESETS_MIGRATED, false)) {
             return
         }
-        val ceContext = context.createCredentialProtectedStorageContext()
-        val cePrefs = ceContext.getSharedPreferences(PREF_PRESETS, Context.MODE_PRIVATE)
-        if (cePrefs.all.isEmpty()) {
-            dlog(TAG, "no presets to migrate")
+        val userManager = context.getSystemService(UserManager::class.java)
+        if (userManager?.isUserUnlocked != true) {
+            dlog(TAG, "user still locked, deferring preset migration")
             return
         }
-        if (context.moveSharedPreferencesFrom(ceContext, PREF_PRESETS)) {
-            prefs.edit().putBoolean(PREF_KEY_PRESETS_MIGRATED, true).apply()
-            dlog(TAG, "presets migrated successfully")
-        } else {
-            Log.w(TAG, "failed to migrate presets")
+        runCatching {
+            val ceContext = context.createCredentialProtectedStorageContext()
+            val cePrefs = ceContext.getSharedPreferences(PREF_PRESETS, Context.MODE_PRIVATE)
+            if (cePrefs.all.isEmpty()) {
+                dlog(TAG, "no presets to migrate")
+                return
+            }
+            if (context.moveSharedPreferencesFrom(ceContext, PREF_PRESETS)) {
+                prefs.edit().putBoolean(PREF_KEY_PRESETS_MIGRATED, true).apply()
+                dlog(TAG, "presets migrated successfully")
+            } else {
+                Log.w(TAG, "failed to migrate presets")
+            }
+        }.onFailure {
+            Log.w(TAG, "failed to migrate presets", it)
         }
     }
 
